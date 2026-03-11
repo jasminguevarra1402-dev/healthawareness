@@ -1,0 +1,88 @@
+import 'package:flutter/material.dart';
+import '../controllers/bottom_nav_controller.dart';
+import '../models/nav_item.dart';
+import 'home_page.dart';
+import 'log_meal_page.dart';
+import 'learn_page.dart';
+import 'quiz_page.dart';
+import 'progress_page.dart';
+import 'widgets/bottom_nav.dart';
+
+class HomeShell extends StatefulWidget {
+  final BottomNavController? controller;
+  const HomeShell({super.key, this.controller});
+
+  @override
+  State<HomeShell> createState() => _HomeShellState();
+}
+
+class _HomeShellState extends State<HomeShell> {
+  late final BottomNavController _controller;
+  late final PageController _pageController;
+
+  static const List<NavItem> _items = [
+    NavItem(title: 'Home', icon: Icons.home, route: '/home'),
+    NavItem(title: 'Log Meal', icon: Icons.restaurant, route: '/log_meal'),
+    NavItem(title: 'Learn', icon: Icons.menu_book, route: '/learn'),
+    NavItem(title: 'Quiz', icon: Icons.quiz, route: '/quiz'),
+    NavItem(title: 'Progress', icon: Icons.trending_up, route: '/progress'),
+  ];
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = widget.controller ?? BottomNavController(items: _items);
+    _pageController = PageController(initialPage: _controller.index.value);
+    _controller.index.addListener(_onIndexChanged);
+  }
+
+  void _onIndexChanged() {
+    final p = _controller.index.value;
+    if (_pageController.hasClients && _pageController.page?.round() != p) {
+      _pageController.animateToPage(
+        p,
+        duration: const Duration(milliseconds: 250),
+        curve: Curves.easeInOut,
+      );
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.index.removeListener(_onIndexChanged);
+    if (widget.controller == null) _controller.dispose();
+    _pageController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop) return;
+        // If not on home tab, go to home tab instead of popping.
+        if (_controller.index.value != 0) {
+          _controller.setIndex(0);
+        } else {
+          // Allow pop if on home tab
+          Navigator.of(context).pop();
+        }
+      },
+      child: Scaffold(
+        body: PageView(
+          controller: _pageController,
+          onPageChanged: (p) => _controller.setIndex(p),
+          children: [
+            HomePage(bottomNavController: _controller),
+            LogMealPage(bottomNavController: _controller),
+            LearnPage(bottomNavController: _controller),
+            QuizPage(bottomNavController: _controller),
+            ProgressPage(bottomNavController: _controller),
+          ],
+        ),
+        bottomNavigationBar: AppBottomNav(controller: _controller),
+      ),
+    );
+  }
+}
