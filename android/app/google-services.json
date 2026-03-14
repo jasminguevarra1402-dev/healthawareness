@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "975751573944",
+    "project_id": "health-awareness-1bf1c",
+    "storage_bucket": "health-awareness-1bf1c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:975751573944:android:73fffe74c716fed1bf5f4d",
+        "android_client_info": {
+          "package_name": "com.example.health_awareness"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAPsg_vxhK0Ik5I9rNhKJQrYDj4xxNZAhM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
